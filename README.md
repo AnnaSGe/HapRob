@@ -16,9 +16,7 @@ Two skin electrodes measure the small voltage difference created by muscle activ
 | `RECT` | Full-wave rectified EMG | Inspect signal amplitude before smoothing |
 | `ENV` | Smoothed envelope that rises with muscle activity | Control hand opening and closing |
 
-Use a classic 5 V Arduino Uno or Nano for the first prototype. Connect MyoWare `VIN` to 5 V, `GND` to ground, and `ENV` to `A0`. For on-body testing, use battery power and disconnect mains-connected USB and bench equipment. [MyoWare specifications](https://myoware.com/Products/Technical-Specifications/) · [SparkFun hookup guide](https://learn.sparkfun.com/tutorials/getting-started-with-the-myoware-20-muscle-sensor-ecosystem/hardware-hookup)
-
-Calibrate using the highest relaxed reading **R** and the lowest steady reading **C** during the weakest clench the hand should detect. Start with a close threshold of `R + 0.60 × (C − R)` and an open threshold of `R + 0.30 × (C − R)`. Open after about 80 ms continuously below the open threshold. If the readings overlap, check electrode placement and signal quality before choosing thresholds.
+Use a classic 5 V Arduino Uno or Nano for the first prototype. Connect MyoWare `VIN` to 5 V, `GND` to ground, and `ENV` to `A0`. For on-body testing, use battery power and disconnect mains-connected USB and bench equipment. [MyoWare specifications](https://myoware.com/Products/Technical-Specifications/) · [MyoWare quick-start guide](https://myoware.com/wp-content/uploads/2022/03/MyoWare_v2_QuickStartGuide.pdf)
 
 MyoWare is the first choice because its hardware envelope simplifies control and its raw output helps diagnose dropouts. The BioAmp EXG Pill is an alternative if firmware will compute the envelope. For the existing Muscle Sensor v3, log `SIG` through a 10-second clench with the motors off. A steady `SIG` while the grip command drops points to the ADC or firmware.
 
@@ -26,7 +24,7 @@ MyoWare is the first choice because its hardware envelope simplifies control and
 
 An FSR is a two-terminal resistor. Its resistance is high when unloaded and drops as force presses on the sensing area. Its nonlinear response is useful for relative force. Calibrate it in the final fingertip mount if you need readings in newtons.
 
-Start with one FSR 402 on the thumb pad. Use the smaller FSR 400 if the pad has limited space. Connect one FSR terminal to 5 V and the other to `A1`, with a 10 kΩ resistor from `A1` to ground. The Arduino reading rises as grip force increases. [FSR hookup guide](https://learn.sparkfun.com/tutorials/force-sensitive-resistor-hookup-guide)
+Start with one FSR 402 on the thumb pad. Use the smaller FSR 400 if the pad has limited space. Connect one FSR terminal to 5 V and the other to `A1`, with a 10 kΩ resistor from `A1` to ground. The Arduino reading rises as grip force increases. [Robu force sensor listings](https://robu.in/product-category/flex-sensor/)
 
 | Candidate | Listing details | Price shown in reference screenshot |
 | --- | --- | --- |
@@ -36,7 +34,7 @@ Start with one FSR 402 on the thumb pad. Use the smaller FSR 400 if the pad has 
 ### Actuators
 
 - **Finger motors.** Motor selection is pending. The finger drive should support slow closing and stop adding force when the controller reaches the grip limit.
-- **Haptic motor.** A coin-style eccentric rotating mass (ERM) motor vibrates as its offset weight spins. Drive the 3 V motor through a transistor or motor driver with flyback protection. Vary PWM duty cycle to vary perceived vibration intensity and map it to the measured grip force. The reference listing shows an 8 mm diameter, 3.4 mm thickness, 3 cm leads, and 2.5–3 V DC operation (Robu SKU 1368284, ₹64 in the screenshot).
+- **Haptic motor.** A coin-style eccentric rotating mass (ERM) motor vibrates as its offset weight spins. Drive the 3 V motor through a transistor or motor driver with flyback protection. Vary PWM duty cycle to vary perceived vibration intensity and map it to the measured grip force. The reference listing shows an 8 mm diameter, 3.4 mm thickness, 3 cm leads, and 2.5–3 V DC operation ([Robu vibration motors](https://robu.in/product-category/vibration-motor/), SKU 1368284, ₹64 in the screenshot).
 
 ## Methodology
 
