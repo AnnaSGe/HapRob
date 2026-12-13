@@ -2,9 +2,11 @@
 
 A prosthetic hand prototype that uses muscle activity to command the grip, fingertip force to limit the squeeze, and vibration to relay grip force to the user.
 
-## Hardware findings · 13 December 2026
+## Components
 
-### Muscle sensing · MyoWare 2.0
+### Sensors
+
+#### Muscle sensing · MyoWare 2.0
 
 Two skin electrodes measure the small voltage difference created by muscle activity, and a third provides a reference. The sensor amplifies and filters the surface EMG signal and can run at 3.3 V or 5 V. It exposes three analog outputs.
 
@@ -20,7 +22,7 @@ Calibrate using the highest relaxed reading **R** and the lowest steady reading 
 
 MyoWare is the first choice because its hardware envelope simplifies control and its raw output helps diagnose dropouts. The BioAmp EXG Pill is an alternative if firmware will compute the envelope. For the existing Muscle Sensor v3, log `SIG` through a 10-second clench with the motors off. A steady `SIG` while the grip command drops points to the ADC or firmware.
 
-### Fingertip force · FSR 400 or FSR 402
+#### Fingertip force · FSR 400 or FSR 402
 
 An FSR is a two-terminal resistor. Its resistance is high when unloaded and drops as force presses on the sensing area. Its nonlinear response is useful for relative force. Calibrate it in the final fingertip mount if you need readings in newtons.
 
@@ -30,12 +32,13 @@ Start with one FSR 402 on the thumb pad. Use the smaller FSR 400 if the pad has 
 | --- | --- | --- |
 | Soushine FSR400 long tail | Listed as 5.6 mm, SKU R207615 | ₹199 |
 | Soushine FSR402 long tail | Listed as 14.7 mm, SKU R207617 | ₹249 |
-| ERM coin vibration motor | 8 mm diameter, 3.4 mm thick, 3 cm leads, 2.5–3 V DC, Robu SKU 1368284 | ₹64 |
 
-### Actuators and feedback
+### Actuators
 
 - **Finger motors.** Motor selection is pending. The finger drive should support slow closing and stop adding force when the controller reaches the grip limit.
-- **Haptic motor.** A coin-style eccentric rotating mass (ERM) motor vibrates as its offset weight spins. Drive the 3 V motor through a transistor or motor driver with flyback protection. Vary PWM duty cycle to vary perceived vibration intensity and map it to the measured grip force.
+- **Haptic motor.** A coin-style eccentric rotating mass (ERM) motor vibrates as its offset weight spins. Drive the 3 V motor through a transistor or motor driver with flyback protection. Vary PWM duty cycle to vary perceived vibration intensity and map it to the measured grip force. The reference listing shows an 8 mm diameter, 3.4 mm thickness, 3 cm leads, and 2.5–3 V DC operation (Robu SKU 1368284, ₹64 in the screenshot).
+
+## Methodology
 
 ### Grip behavior to test
 
